@@ -6,6 +6,9 @@ pub mod instructions;
 pub mod merkle_helper;
 pub mod state;
 
+#[cfg(test)]
+mod lst_vote;
+
 use anchor_lang::prelude::*;
 
 pub use instructions::*;
