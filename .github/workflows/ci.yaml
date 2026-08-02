@@ -79,6 +79,13 @@ jobs:
         working-directory: ncn
         run: cargo test --locked -p cli -p verifier-service
 
+      # ncn-snapshot is excluded from the ncn workspace (verified on-chain build),
+      # so exercise its unit tests — including the LST stake-pool vote scenario —
+      # from the program crate directly.
+      - name: Test ncn-snapshot
+        working-directory: ncn/programs/ncn-snapshot
+        run: cargo test --locked
+
       - name: Test svmgov CLI
         working-directory: svmgov/cli
         run: cargo test --locked
